@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # ───────────────────────────────────────────────────────────
 # 🔧 Transformador de nombres de variables
 # Autor: https://github.com/atabero
