@@ -24,14 +24,6 @@ def analizar_formato(texto: str):
     if len(texto) <= 1:
         return None
 
-    palabras_camel = re.findall(r'[A-Z]?[a-z]+|[A-Z]+(?![a-z])', texto)
-    if len(palabras_camel) > 1:
-        return {
-            "valor_original": texto,
-            "formato_detectado": "CamelCase",
-            "palabras": palabras_camel
-        }
-
     palabras_espacio = texto.split()
     if len(palabras_espacio) > 1:
         return {
@@ -62,6 +54,20 @@ def analizar_formato(texto: str):
             "valor_original": texto,
             "formato_detectado": "Kebab case",
             "palabras": palabras_kebab
+        }
+
+    palabras_camel = re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", texto)
+    if len(palabras_camel) > 1:
+        primera_palabra = palabras_camel[0]
+        if primera_palabra and primera_palabra[0].isupper():
+            formato_detectado = "PascalCase"
+        else:
+            formato_detectado = "CamelCase"
+
+        return {
+            "valor_original": texto,
+            "formato_detectado": formato_detectado,
+            "palabras": palabras_camel,
         }
 
     return {
